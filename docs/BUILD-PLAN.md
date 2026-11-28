@@ -115,7 +115,8 @@ In three minutes the judges see an agent that **measures, judges and fixes** a m
 | Fri 20–00 | `validate_for_machine`, generated fixtures, tests green |
 | Sat 09–13 | `quote_design`, `convert_design` |
 | Sat 14–18 | `preview_png`, README, architecture diagram, "plug into Claude Desktop / Cursor" guide |
-| Sat 20–23 | video (screen capture, single take, no editing) + cover image |
+| Sat 18–21 | **hosted try-it endpoint** (upload → real JSON verdict) and the demo page wired to it |
+| Sat 21–23 | video (screen capture, single take, no editing) + cover image |
 | Sun 09–12 | polish: error messages, degraded cases, tests, MIT licence |
 | Sun 12–14 | submission page, checklist review |
 | Sun 14–15 | submit (public repo, demo URL, video, cover) — two hours of margin before 15:00 UTC |
@@ -132,6 +133,11 @@ works, not what is almost ready.
 - [ ] Architecture section: diagram + agent → tools flow
 - [ ] Demo URL (static page describing the server + a session example, or an online repo)
 - [ ] Demo video (≤ 3 min, screen recording, unedited)
+- [ ] **Slide presentation (PDF)** — required by default in the lablab rulebook; 6–8 slides max
+- [ ] **Hosted "try it" endpoint** — a page where judges upload a file and get the real JSON
+      verdict. A static page alone scores 3/5 on "Application of technology"; a working endpoint
+      scores 4–5. Options, in order of preference: subdomain on the VPS behind the existing
+      Traefik, Cloudflare Tunnel from the Pi, or a tiny FastAPI service with the demo page
 - [ ] Cover image
 - [ ] Tests passing (`uv run pytest`)
 - [ ] Near-free bonus: register the server on **Wellknown** ("Best use of Wellknown" prize,
