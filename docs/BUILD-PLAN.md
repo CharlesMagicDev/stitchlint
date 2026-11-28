@@ -142,6 +142,7 @@ works, not what is almost ready.
 | Risk | Mitigation |
 |---|---|
 | MCP spec churn | pin the `mcp` version in `pyproject.toml`, test the stdio entry point on Friday evening |
+| Conversion is not lossless | round-trip probe on 28 Nov: a source with 128 stitches came back as 80 after PES. Always report **measured** post-conversion numbers; never claim "lossless conversion" |
 | Exotic files (damaged PES/JEF/VP3) | fallback to a typed error, never a crash; deliberately test a corrupted file |
 | Scope creep (the tracer) | written out of scope; revisit only if everything is done on Sunday morning |
 | Demo depending on the network | everything runs locally, video recorded offline |
