@@ -1,9 +1,14 @@
 # Build plan — Agent Stack 48
 
 **Event:** Agent Stack 48 — lablab.build × NativelyAI × Wellknown
-**Build window:** 11 Dec 2026, 17:00 CET → 13 Dec 2026, 17:00 CET (48 h)
+**Build window:** 11 Dec 2026, 16:00 UTC / 17:00 CET → **13 Dec 2026, 15:00 UTC / 16:00 CET**
 **Track:** Tools & Toolkits for AI Agents
 **Team:** solo
+
+> **Deadline discrepancy — treat the earlier time as real.** The live page says submissions close
+> 13 Dec at **15:00 UTC**, while the schedule section renders "17:00 CET" (which would be 16:00 UTC).
+> Assume **15:00 UTC / 16:00 CET** and be submitted by 14:00 UTC.
+> Registration closes at kickoff: no enrollment, no submission.
 
 > This document is preparation. The code is written inside the build window — no pre-existing
 > product is submitted.
@@ -112,11 +117,11 @@ In three minutes the judges see an agent that **measures, judges and fixes** a m
 | Sat 14–18 | `preview_png`, README, architecture diagram, "plug into Claude Desktop / Cursor" guide |
 | Sat 20–23 | video (screen capture, single take, no editing) + cover image |
 | Sun 09–12 | polish: error messages, degraded cases, tests, MIT licence |
-| Sun 12–15 | submission page, checklist review, safety margin |
-| Sun 15–17 | submit (public repo, demo URL, video, cover) |
+| Sun 12–14 | submission page, checklist review |
+| Sun 14–15 | submit (public repo, demo URL, video, cover) — two hours of margin before 15:00 UTC |
 
-Safety rule: **at 15:00 on Sunday, whatever is not finished stays unfinished.** Submit what works,
-not what is almost ready.
+Safety rule: **at 14:00 UTC on Sunday, whatever is not finished stays unfinished.** Submit what
+works, not what is almost ready.
 
 ## 8. Submission checklist
 
