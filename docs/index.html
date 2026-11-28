@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StitchLint — give AI agents eyes on embroidery files</title>
+<meta name="description" content="An MCP server that lets an AI agent inspect, validate, quote and convert embroidery machine files. In development for Agent Stack 48.">
+<style>
+  :root {
+    --ink: #17161a;
+    --muted: #5d5b63;
+    --line: #e2ded6;
+    --bg: #fbfaf7;
+    --panel: #f3f0ea;
+    --accent: #a4501c;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  main {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 56px 24px 72px;
+  }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(164,80,28,.35); }
+  a:hover { border-bottom-color: var(--accent); }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(164,80,28,.4);
+    border-radius: 2px;
+    padding: 3px 8px;
+    margin-bottom: 26px;
+  }
+  h1 {
+    font-size: 40px;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    margin: 0 0 16px;
+    font-weight: 650;
+  }
+  .lede {
+    font-size: 18px;
+    color: var(--muted);
+    margin: 0 0 12px;
+    max-width: 64ch;
+  }
+  .status {
+    border-left: 3px solid var(--accent);
+    padding: 2px 0 2px 16px;
+    margin: 28px 0 44px;
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 70ch;
+  }
+  h2 {
+    font-size: 12px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    margin: 48px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  p { margin: 0 0 12px; }
+  ol.problem { margin: 0; padding-left: 22px; }
+  ol.problem li { margin-bottom: 8px; max-width: 66ch; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  .scroll { overflow-x: auto; }
+  th, td {
+    text-align: left;
+    vertical-align: top;
+    padding: 10px 12px 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  th {
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    padding-bottom: 6px;
+  }
+  td code, p code, li code {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 13.5px;
+    background: var(--panel);
+    padding: 1px 5px;
+    border-radius: 2px;
+  }
+  .tool { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; font-size: 13.5px; color: var(--accent); white-space: nowrap; }
+  pre {
+    background: #f6f3ed;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 18px 20px;
+    overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 12.5px;
+    line-height: 1.55;
+    margin: 0;
+    color: #232128;
+  }
+  .caption {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0 0 14px;
+  }
+  .caption strong { color: var(--ink); font-weight: 600; }
+  .note {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 12px;
+    max-width: 74ch;
+  }
+  .pending td { color: var(--muted); }
+  .pending td:last-child { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+  footer {
+    margin-top: 56px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-size: 13.5px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+  }
+  @media (max-width: 620px) {
+    main { padding: 36px 18px 56px; }
+    h1 { font-size: 30px; }
+    .lede { font-size: 17px; }
+    pre { font-size: 11.5px; padding: 14px; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <div class="badge">In development &middot; Agent Stack 48</div>
+
+  <h1>Give AI agents eyes on embroidery files.</h1>
+  <p class="lede">StitchLint is an MCP server that lets an agent read, measure, validate, quote and convert machine embroidery files — <code>.DST</code>, <code>.PES</code>, <code>.JEF</code>, <code>.EXP</code>, <code>.VP3</code>. Local, deterministic, no GPU, no cloud, no API key.</p>
+
+  <p class="status">This page is a preview. The server is written from scratch inside the Agent Stack 48 build window (11&ndash;13 December 2026). What follows is the contract the code is being built against — not a record of results. Measured figures are filled in as they come.</p>
+
+  <h2>The problem</h2>
+  <ol class="problem">
+    <li>An agent cannot extract anything from a stitch stream by itself: no dimensions, no stitch count, no colour blocks, no notion of whether the design fits a hoop.</li>
+    <li>A workshop receives a file, runs it, and finds out twenty minutes into the machine that the design is too wide, too dense, or uses seven colours when the price tier allows four.</li>
+    <li>Today the answer is a human opening a digitising application — or a guess.</li>
+  </ol>
+
+  <h2>Four tools</h2>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr><th>Tool</th><th>Input</th><th>Returns</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="tool">inspect_design</td>
+          <td>file path or URL</td>
+          <td>Format, size in mm, stitches, colour blocks, thread changes, jumps, trims, density (stitches/cm&sup2;), bounding box, per-colour counts, warnings.</td>
+        </tr>
+        <tr>
+          <td class="tool">validate_for_machine</td>
+          <td>file + constraints: hoop W&times;H in mm, max colours, max stitches, min width</td>
+          <td><code>pass</code> / <code>fail</code> verdict, each violation quantified, and concrete fixes the agent can apply.</td>
+        </tr>
+        <tr>
+          <td class="tool">quote_design</td>
+          <td>file + stitch rate (spm) + hourly rate</td>
+          <td>Machine time, thread metres per colour, price tier.</td>
+        </tr>
+        <tr>
+          <td class="tool">convert_design</td>
+          <td>file + target format + width in mm</td>
+          <td>Converted and/or resized file, with statistics re-measured on the output.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Conversion is not treated as lossless: a round-trip probe lost stitches when writing PES, so the tools report measured post-conversion numbers rather than promising fidelity.</p>
+
+  <h2>Example session</h2>
+  <p class="caption"><strong>Illustrative &mdash; not a measurement.</strong> A realistic transcript of the intended flow. The real session is recorded during the build and replaces this block.</p>
+
+  <!-- PLACEHOLDER: illustrative transcript. Replace this whole <pre> with the real
+       recorded session (verbatim tool calls + tool results) during the build window. -->
+<pre>you    does this logo fit my machine?
+
+agent  inspect_design("client_logo.dst")
+       {
+         "format": "dst",
+         "size_mm": [142.0, 61.4],
+         "stitches": 118400,
+         "colour_blocks": 6,
+         "thread_changes": 5,
+         "jumps": 47,
+         "trims": 12,
+         "density_per_cm2": 480,
+         "threads": "unknown",
+         "warnings": ["density above 400 stitches/cm2"]
+       }
+
+agent  validate_for_machine("client_logo.dst",
+                            hoop_mm=[100, 100], max_colours=4,
+                            max_stitches=60000)
+       {
+         "verdict": "fail",
+         "violations": [
+           "width 142.0 mm > 100 mm",
+           "6 colours > 4",
+           "118400 stitches > 60000",
+           "density 480 > 400 stitches/cm2"
+         ],
+         "fixes": [
+           "resize to 92 mm wide (4 mm margin left)",
+           "merge the two near-identical greys (6 -> 5 ... -> 4 blocks)",
+           "reduce density towards 400 stitches/cm2"
+         ]
+       }
+
+agent  convert_design("client_logo.dst", format="pes", width_mm=92)
+       { "path": "out/client_logo.pes",
+         "size_mm": [92.0, 39.8], "stitches": 76400,
+         "note": "stats measured on the output file" }
+
+agent  validate_for_machine("out/client_logo.pes", hoop_mm=[100, 100],
+                            max_colours=4, max_stitches=60000)
+       { "verdict": "pass", "violations": [], "margin_mm": 4.0 }
+
+agent  quote_design("out/client_logo.pes", spm=700, rate_eur_h=25)
+       { "machine_minutes": 14.0, "thread_metres": 187.0, "tier": "large" }</pre>
+
+  <h2>Measured figures</h2>
+  <p class="caption">Empty on purpose. Each value is filled from the recorded build session and states the fixture it came from.</p>
+  <div class="scroll">
+    <table class="pending">
+      <thead>
+        <tr><th>Figure</th><th>Fixture</th><th>Value</th></tr>
+      </thead>
+      <tbody>
+        <!-- PLACEHOLDER: replace each "to be measured" with the measured value + date. -->
+        <tr><td>Stitch count, reference design</td><td>generated fixture</td><td>to be measured</td></tr>
+        <tr><td>Design size (mm)</td><td>generated fixture</td><td>to be measured</td></tr>
+        <tr><td>Density (stitches/cm&sup2;)</td><td>generated fixture</td><td>to be measured</td></tr>
+        <tr><td>Machine time at 700 spm</td><td>converted output</td><td>to be measured</td></tr>
+        <tr><td>Thread length (m)</td><td>converted output</td><td>to be measured</td></tr>
+        <tr><td>Test suite</td><td><code>uv run pytest</code></td><td>to be recorded</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Architecture</h2>
+  <p class="caption">One stdio process. Pure functions in the core, no network call anywhere.</p>
+<pre>  MCP client (Claude Desktop, Cursor, Hermes)
+        |
+        |  stdio / JSON-RPC
+        v
+  server.py - FastMCP, four tools
+        |
+        +-- core/io.py        read / write, format detection, typed errors
+        +-- core/metrics.py   geometry and stitch statistics      (pure)
+        +-- core/rules.py     machine constraints -> violations + fixes
+        +-- core/costing.py   thread length, machine time, tier
+        +-- render.py         PNG / SVG preview
+        |
+        v
+  .DST  .PES  .JEF  .EXP  .VP3      local file, nothing leaves the machine</pre>
+
+  <p class="note">The DST format carries no thread colours. The server answers <code>"threads": "unknown"</code> rather than inventing a palette — a wrong palette is worse than a missing one.</p>
+
+  <h2>Source</h2>
+  <p>Code, build plan and tests: <a href="https://github.com/CharlesMagicDev/stitchlint">github.com/CharlesMagicDev/stitchlint</a>. MIT licence.</p>
+
+  <footer>
+    <span>Built for Agent Stack 48</span>
+    <span>Track: Tools &amp; Toolkits for AI Agents</span>
+    <span>MIT</span>
+  </footer>
+
+</main>
+</body>
+</html>

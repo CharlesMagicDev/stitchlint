@@ -2,6 +2,8 @@
 
 **Give AI agents eyes on embroidery files.**
 
+**Live demo:** https://charlesmagicdev.github.io/stitchlint/
+
 > **Status: in development.** This repository was opened ahead of
 > [Agent Stack 48](https://lablab.build/ai-hackathons/agent-stack-48-ai-agents-hackathon)
 > (11–13 December 2026), where the implementation is written from scratch inside the official
