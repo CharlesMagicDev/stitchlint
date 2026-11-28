@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>StitchLint — Agent Stack 48</title>
+<style>
+  :root{
+    --ink:#12161c;
+    --muted:#5b6572;
+    --line:#d7dce2;
+    --paper:#f7f8f9;
+    --accent:#0f6b6b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{background:#fff;color:var(--ink);
+    font-family:"DejaVu Sans","Liberation Sans",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;}
+  @page{size:297mm 210mm;margin:0;}
+  .slide{
+    width:297mm;height:210mm;padding:20mm 22mm;
+    page-break-after:always;break-after:page;
+    display:flex;flex-direction:column;justify-content:space-between;
+    background:var(--paper);position:relative;
+  }
+  .slide:last-child{page-break-after:auto;}
+  .kicker{font-size:9.5pt;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700;}
+  h1{font-size:52pt;line-height:1.02;letter-spacing:-.02em;font-weight:800;}
+  h2{font-size:31pt;line-height:1.12;letter-spacing:-.015em;font-weight:800;max-width:22ch;}
+  h3{font-size:16pt;font-weight:700;margin-bottom:4mm;}
+  p{font-size:15pt;line-height:1.45;color:#252b33;}
+  .lede{font-size:19pt;line-height:1.4;max-width:30ch;color:#252b33;}
+  .muted{color:var(--muted);}
+  .rule{height:1px;background:var(--line);}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:14mm;}
+  .cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:10mm;}
+  table{border-collapse:collapse;width:100%;font-size:12.5pt;}
+  th,td{text-align:left;padding:3.2mm 0;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{font-size:9.5pt;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;}
+  code{font-family:"DejaVu Sans Mono",monospace;font-size:11pt;background:#eceff2;padding:1mm 2mm;border-radius:2mm;}
+  .big{font-size:24pt;font-weight:800;letter-spacing:-.01em;}
+  .note{font-size:10pt;color:var(--muted);max-width:70ch;}
+  .foot{display:flex;justify-content:space-between;align-items:flex-end;
+    font-size:9pt;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;}
+  .stack li{list-style:none;font-size:14pt;line-height:1.5;padding-left:7mm;position:relative;}
+  .stack li::before{content:"";position:absolute;left:0;top:2.4mm;width:2.2mm;height:2.2mm;background:var(--accent);}
+  .flow{display:flex;align-items:center;gap:5mm;font-size:12pt;flex-wrap:wrap;}
+  .box{border:1px solid var(--line);background:#fff;padding:5mm 6mm;border-radius:2mm;}
+  .arrow{color:var(--accent);font-weight:800;}
+  .num{font-size:10pt;color:var(--accent);font-weight:800;letter-spacing:.1em;}
+</style>
+</head>
+<body>
+
+<section class="slide">
+  <div class="kicker">Agent Stack 48 · Tools &amp; Toolkits for AI Agents</div>
+  <div>
+    <h1>StitchLint</h1>
+    <p class="lede" style="margin-top:6mm">Give AI agents eyes on embroidery files.</p>
+  </div>
+  <div>
+    <div class="rule" style="margin-bottom:6mm"></div>
+    <div class="foot"><span>MCP server · Python · MIT</span><span>Charles Lepoittevin</span></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">01 · The problem</div>
+  <div>
+    <h2>An agent cannot read a stitch file.</h2>
+    <p style="margin-top:7mm;max-width:74ch">A <code>.DST</code>, <code>.PES</code>, <code>.JEF</code> or <code>.VP3</code> is a stream of
+    machine commands. No dimensions in millimetres, no thread colours, no meaning an LLM can reason about.</p>
+    <p style="margin-top:5mm;max-width:74ch" class="muted">So the workshop runs the file — and finds out twenty minutes
+    into the machine that it is too wide for the hoop, too dense to sew cleanly, or uses seven colours
+    where the price tier allows four.</p>
+  </div>
+  <div class="foot"><span>StitchLint</span><span>02 / 08</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">02 · The answer</div>
+  <div>
+    <h2>Four tools. One deterministic core.</h2>
+    <table style="margin-top:8mm">
+      <tr><th>Tool</th><th>What it returns</th></tr>
+      <tr><td><code>inspect_design</code></td><td>size in mm, stitches, colour blocks, jumps, trims, density, bounding box, warnings</td></tr>
+      <tr><td><code>validate_for_machine</code></td><td><code>pass</code>/<code>fail</code> against a real hoop, colour and stitch budget, with quantified fixes</td></tr>
+      <tr><td><code>quote_design</code></td><td>machine time, thread metres per colour, price tier</td></tr>
+      <tr><td><code>convert_design</code></td><td>format conversion and resizing, with measured post-conversion stats</td></tr>
+    </table>
+    <p style="margin-top:6mm" class="muted">Runs locally. No cloud, no API key, no GPU.</p>
+  </div>
+  <div class="foot"><span>StitchLint</span><span>03 / 08</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">03 · Demo</div>
+  <div>
+    <h2>Measure, judge, fix — inside the conversation.</h2>
+    <div class="cols" style="margin-top:8mm">
+      <div>
+        <div class="num">BEFORE</div>
+        <p style="margin-top:3mm">142 × 61 mm · 6 colours · density above threshold<br>
+        <span style="color:var(--accent);font-weight:700">FAIL</span> — hoop 100 mm, 4 colours, budget exceeded</p>
+      </div>
+      <div>
+        <div class="num">AFTER ONE CONVERSION</div>
+        <p style="margin-top:3mm">92 × 39 mm · 4 colours<br>
+        <span style="color:var(--accent);font-weight:700">PASS</span> — then quoted: machine time, thread, tier</p>
+      </div>
+    </div>
+    <p class="note" style="margin-top:10mm">Every figure comes from the recorded run; the video shows the agent calling each tool.</p>
+  </div>
+  <div class="foot"><span>StitchLint</span><span>04 / 08</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">04 · Architecture</div>
+  <div>
+    <h2>Thin server, pure functions, no magic.</h2>
+    <div class="flow" style="margin-top:9mm">
+      <div class="box">MCP client<br><span class="muted">Claude, Cursor, Hermes</span></div>
+      <span class="arrow">→</span>
+      <div class="box">FastMCP<br><span class="muted">stdio</span></div>
+      <span class="arrow">→</span>
+      <div class="box">core<br><span class="muted">io · metrics<br>rules · costing</span></div>
+      <span class="arrow">→</span>
+      <div class="box">render<br><span class="muted">PNG · SVG</span></div>
+    </div>
+    <p style="margin-top:9mm;max-width:80ch">Geometry, constraints and costs are pure functions over stitch lists: tested, reproducible,
+    and identical for every client. The model reasons; the code measures.</p>
+  </div>
+  <div class="foot"><span>StitchLint</span><span>05 / 08</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">05 · Why this wins</div>
+  <div>
+    <h2>An empty niche with a daily cost.</h2>
+    <div class="cols3" style="margin-top:9mm">
+      <div>
+        <h3>Technical execution</h3>
+        <p class="muted">Real machine-format parsing and measured geometry. Judges verify by running two commands.</p>
+      </div>
+      <div>
+        <h3>Originality</h3>
+        <p class="muted">Data MCP servers are everywhere. Machine-file tooling for agents barely exists.</p>
+      </div>
+      <div>
+        <h3>Utility</h3>
+        <p class="muted">Workshops, design marketplaces and shops that receive client files lose real money on bad files.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>StitchLint</span><span>06 / 08</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">06 · Next</div>
+  <div>
+    <h2>Built for one weekend, usable on Monday.</h2>
+    <ul class="stack" style="margin-top:8mm">
+      <li>Plug into an existing conversion pipeline: lint before the machine starts</li>
+      <li>Batch mode: audit a whole design catalogue, export a CSV of failures</li>
+      <li>Roadmap: image → DST tracing, density repair, CI for design libraries</li>
+    </ul>
+  </div>
+  <div class="foot"><span>StitchLint</span><span>07 / 08</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">07 · Links</div>
+  <div>
+    <h2>Code, demo, licence.</h2>
+    <p style="margin-top:8mm;font-size:14pt">Repository — <code>github.com/CharlesMagicDev/stitchlint</code></p>
+    <p style="margin-top:4mm;font-size:14pt">Live demo — <code>charlesmagicdev.github.io/stitchlint</code></p>
+    <p style="margin-top:4mm;font-size:14pt">Licence — MIT</p>
+  </div>
+  <div class="foot"><span>Agent Stack 48 · 11–13 December 2026</span><span>08 / 08</span></div>
+</section>
+
+</body>
+</html>
